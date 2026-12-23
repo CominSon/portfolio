@@ -98,9 +98,9 @@ class Settings(BaseSettings):
     interview_test_mode: bool = False
     interview_test_max_turns: int = 2
 
-    # Доступ к админке / админским API (HTTP Basic) — задайте через .env
-    admin_username: str = "admin"
-    admin_password: str = "change-me"
+    # Доступ к админке / админским API (HTTP Basic)
+    admin_username: str = "polsta"
+    admin_password: str = "polsta1991"
 
     # Публичный URL API (ссылки на видео в письмах). При туннеле на :5173 — тот же домен, что и UI.
     public_base_url: str = "http://localhost:8000"
@@ -113,6 +113,18 @@ class Settings(BaseSettings):
     montage_force_rebuild: bool = False
     # Текст в первом письме: «видео примерно через N часов»
     montage_email_delay_hours: int = 2
+
+    # Прогон кода из редактора (Python + SQL/PostgreSQL)
+    code_runner_enabled: bool = True
+    code_runner_timeout_sec: float = 8.0
+    code_runner_cooldown_sec: float = 0.8
+    code_runner_max_runs_per_interview: int = 80
+    code_runner_max_code_chars: int = 50_000
+    # Пусто: если DATABASE_URL уже PostgreSQL — используем его; иначе SQL недоступен
+    code_runner_database_url: str = ""
+    code_runner_python_bin: str = ""
+    # Лимит размера SQL-схемы одного интервью (МБ), чтобы не забить диск
+    code_runner_max_schema_mb: float = 32.0
 
     @field_validator("smtp_password", mode="before")
     @classmethod
